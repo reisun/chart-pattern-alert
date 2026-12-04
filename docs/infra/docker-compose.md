@@ -33,8 +33,8 @@ docker compose -f docker-compose.yml up -d api
 ## ネットワーク
 
 Compose の既定ネットワークを使用します。共有リバプロネットワークは不要です。
-Quick Tunnel は専用 override から同じネットワークへ参加します。
-[Quick Tunnel 手順](./quick-tunnel.md) を参照してください。
+固定トンネル は専用 override から同じネットワークへ参加します。
+[固定トンネル 手順](./quick-tunnel.md) を参照してください。
 
 ## コマンド（許可範囲）
 
