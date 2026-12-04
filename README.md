@@ -4,7 +4,7 @@
 
 - **公開 URL**: https://reisun.github.io/chart-pattern-alert/
 - **フロント**: Vite + TypeScript + [lightweight-charts](https://github.com/tradingview/lightweight-charts) → GitHub Pages
-- **API**: FastAPI + yfinance → Docker + Cloudflare Quick Tunnel
+- **API**: FastAPI + yfinance → Docker + Cloudflare 固定トンネル
 - **パターン**: 10 種を設計、MVP 実装は **ダブルボトム／ダブルトップ**
 
 ## ディレクトリ構成
@@ -42,7 +42,7 @@ chart-pattern-alert/
 
 ## 主要な前提
 
-- **API 公開**: Cloudflare Quick Tunnel。起動・設定更新は [Quick Tunnel 手順](./docs/infra/quick-tunnel.md) を参照。
+- **API 公開**: Cloudflare 固定トンネル。起動・設定更新は [固定トンネル手順](./docs/infra/quick-tunnel.md) を参照。
 - **パターン検出はフロント側 (TS) 実装**。API は OHLCV ラッパーに責務限定。将来 `POST /detect` で分離可能
 - **通知はフォアグラウンドのみ**。バックグラウンド Push（Web Push）は MVP 対象外
 - **公開 URL から API へ到達できないとき**、フロントは合成データフォールバックでチャート描画を継続（UI は停止しない）
@@ -60,7 +60,7 @@ chart-pattern-alert/
 
 ### 本番 (GitHub Pages) の API URL
 
-`config.json` を起動前に読み込みます。Repository Variable `QUICK_TUNNEL_URL` と Pages の更新手順は [Quick Tunnel 手順](./docs/infra/quick-tunnel.md) を参照してください。
+`config.json` を起動前に読み込みます。API は `https://chart-pattern-alert.reisun.dev` に固定し、Pages workflow の既定値として管理します。起動と Pages の更新手順は [固定トンネル手順](./docs/infra/quick-tunnel.md) を参照してください。
 
 ## 起動（開発時）
 
@@ -104,7 +104,7 @@ cd web && npm install && npm test
   - 公開 URL: https://reisun.github.io/chart-pattern-alert/
   - Workflow: [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)
 - **API**: `docker compose -f docker-compose.yml up -d api` で HTTP 公開
-  - 公開と Pages 設定更新: [Quick Tunnel 手順](./docs/infra/quick-tunnel.md)
+  - 公開と Pages 設定更新: [固定トンネル手順](./docs/infra/quick-tunnel.md)
 
 ## ロードマップ
 
@@ -125,7 +125,7 @@ cd web && npm install && npm test
 - 上位足整合の簡易表示、出来高判定加点
 - 複数銘柄タブの UX 改善（通知履歴、絞り込み）
 - Service Worker の最小限強化（タブ閉じ時の Web Push は対象外方針のまま）
-- Quick Tunnel の URL 更新時に Pages 設定を再配信
+- API の接続先を変更する場合だけ Pages 設定を再配信
 
 ## 開発ルール
 

@@ -3,7 +3,7 @@
 ## 想定オリジン
 
 - 本番(GitHub Pages): `https://reisun.github.io`
-- 本番(Quick Tunnel): ブラウザの Pages オリジン `https://reisun.github.io` を許可
+- 本番(固定トンネル): ブラウザの Pages オリジン `https://reisun.github.io` を許可
 - 開発: `http://localhost:5173`（Vite dev）
 
 ## 実装
@@ -47,7 +47,7 @@ CORS_ORIGINS=https://reisun.github.io,http://localhost:5173
 
 ## 本番構成が同一オリジンになる場合
 
-- Quick Tunnel は API の公開 URL。ブラウザからのクロスオリジン通信には Pages オリジンの許可が必要
+- 固定トンネルは API の公開 URL。ブラウザからのクロスオリジン通信には Pages オリジンの許可が必要
 - CORS ヘッダが付いていても害はないのでそのまま残してよい
 
 ## トラブル時
