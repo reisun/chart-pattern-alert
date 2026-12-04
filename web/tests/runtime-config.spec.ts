@@ -13,16 +13,16 @@ afterEach(() => {
 describe("runtime API configuration", () => {
   it("loads a fresh Pages config before providing the API base", async () => {
     vi.stubEnv("DEV", false);
-    const fetchConfig = vi.fn().mockResolvedValue(new Response(JSON.stringify({ apiBaseUrl: "https://example.trycloudflare.com/" })));
+    const fetchConfig = vi.fn().mockResolvedValue(new Response(JSON.stringify({ apiBaseUrl: "https://example.reisun.dev/" })));
     vi.stubGlobal("fetch", fetchConfig);
     const config = await load();
     expect(() => config.getApiBaseUrl()).toThrow();
     await config.loadRuntimeConfig();
     expect(fetchConfig).toHaveBeenCalledWith("/chart-pattern-alert/config.json", { cache: "no-store" });
-    expect(config.getApiBaseUrl()).toBe("https://example.trycloudflare.com");
+    expect(config.getApiBaseUrl()).toBe("https://example.reisun.dev");
   });
 
-  it.each(["", "http://localhost:8000", "https://example.trycloudflare.com/?old=1"])("rejects invalid production API base %s", async (apiBaseUrl) => {
+  it.each(["", "http://localhost:8000", "https://example.reisun.dev/?old=1"])("rejects invalid production API base %s", async (apiBaseUrl) => {
     vi.stubEnv("DEV", false);
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ apiBaseUrl }))));
     const config = await load();
